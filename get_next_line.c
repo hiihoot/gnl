@@ -1,6 +1,6 @@
 #include "get_next_line.h"
 
-char	*ft_get_line(int fd, char *line)
+char	*read_file(int fd, char *line)
 {
 	char	*buffer;
 	ssize_t	read_bytes;
@@ -15,6 +15,7 @@ char	*ft_get_line(int fd, char *line)
 		if (read_bytes == -1)
 		{
 			free(buffer);
+			free(line);
 			return (NULL);
 		}
 		buffer[read_bytes] = '\0';
@@ -24,6 +25,7 @@ char	*ft_get_line(int fd, char *line)
 	return (line);
 }
 
+//hellohello/n -->  i = 10 , hello
 char	*new_line(char *line)
 {
 	int		i;
@@ -50,7 +52,7 @@ char	*new_line(char *line)
 	return (str);
 }
 
-char	*ft_get_next_line(char *line)
+char	*get_line(char *line)
 {
 	int		i;
 	char	*str;
@@ -85,10 +87,10 @@ char	*get_next_line(int fd)
 
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
-	line = ft_get_line(fd, line);
+	line = read_file(fd, line);
 	if (!line)
 		return (NULL);
-	next_line = ft_get_next_line(line);
+	next_line = get_line(line);
 	line = new_line(line);
 	return (next_line);
 }

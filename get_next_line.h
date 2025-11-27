@@ -13,13 +13,14 @@
 #  define BUFFER_SIZE 1
 # endif
 
-
-
+char	*read_file(int fd, char *line);
+char	*get_line(char	*line);
 char	*get_next_line(int fd);
+char	*new_line(char *line);
+
+
 char	*ft_strjoin(char *line, char *buff);
 char	*ft_strchr(char *s, int c);
 size_t	ft_strlen(char *s);
-char	*new_line(char *line);
-char	*ft_get_line(int fd, char *line);
-char	*ft_get_next_line(char	*line);
+
 #endif
